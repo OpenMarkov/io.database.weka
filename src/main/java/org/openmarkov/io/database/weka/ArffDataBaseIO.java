@@ -55,8 +55,7 @@ public class ArffDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter {
      * @throws Exception if the file does not exist or the file format is not 
      * correct.
      */
-    public CaseDatabase load(String filename) throws IOException, 
-    	InvalidStateException {
+    public CaseDatabase load(String filename) throws IOException {
         
         ArffParser parser;
         FileInputStream fileStream = null;
