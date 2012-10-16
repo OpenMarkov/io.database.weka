@@ -15,8 +15,8 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
-import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map.Entry;
 
 import org.openmarkov.core.exception.InvalidStateException;
@@ -25,8 +25,8 @@ import org.openmarkov.core.io.database.CaseDatabaseReader;
 import org.openmarkov.core.io.database.CaseDatabaseWriter;
 import org.openmarkov.core.io.database.plugin.CaseDatabaseFormat;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.State;
+import org.openmarkov.core.model.network.Variable;
 
 import antlr.RecognitionException;
 import antlr.TokenStreamException;
@@ -72,7 +72,7 @@ public class ArffDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter {
                                 property.getValue ().toString ());
             }
             probNet.additionalProperties = properties;
-            return new CaseDatabase (probNet, parser.getCases());
+            return new CaseDatabase (probNet.getVariables (), parser.getCases());
         }
         catch (FileNotFoundException e)
         {
@@ -112,16 +112,16 @@ public class ArffDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter {
         State[] states;
         boolean numeric;
         /* Relation name */
-        String relationName = (String) database.getProbNet ().additionalProperties.get ("Name");
+        String relationName = filename;
         output.write ("\n@RELATION \"" + relationName + "\"\n");
         /* Attributes and values */
-        for (ProbNode node : database.getProbNet ().getProbNodes ())
+        for (Variable variable : database.getVariables ())
         {
-            String nodeName = node.getName ();
+            String nodeName = variable.getName ();
             if (nodeName.contains (" ")) output.write ("\n@ATTRIBUTE \""
                                                        + nodeName + "\" ");
             else output.write ("\n@ATTRIBUTE " + nodeName + " ");
-            states = node.getVariable ().getStates ();
+            states = variable.getStates ();
             /*
              * Before printing the states of the node, we have to know if the
              * node is numeric or not.
@@ -186,13 +186,13 @@ public class ArffDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter {
          * correct index.
          */
         output.write ("\n@DATA\n");
-        ArrayList<ProbNode> nodes = database.getProbNet ().getProbNodes ();
+        List<Variable> variables = database.getVariables ();
         int[][] cases = database.getCases ();
         for (int i = 0; i < cases.length; i++)
         {
             for (int j = 0; j < cases[i].length; j++)
             {
-                states = nodes.get (j).getVariable ().getStates ();
+                states = variables.get (j).getStates ();
                 if (states[cases[i][j]].getName ().contains (" "))
                 {
                     output.write ("\"" + states[cases[i][j]].getName () + "\"");
