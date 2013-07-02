@@ -85,7 +85,7 @@ public class ArffParser extends antlr.LLkParser       implements ArffLexerTokenT
 		}
 		ProbNode probNode = null;
 		try {
-			probNode = probNet.addVariable(fsVariable, nodeType);
+			probNode = probNet.addProbNode(fsVariable, nodeType);
 			probNode.additionalProperties = infoNode;
 		} catch (Exception e) {
 			System.err.println(e.getMessage());
