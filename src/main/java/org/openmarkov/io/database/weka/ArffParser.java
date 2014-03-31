@@ -4,7 +4,7 @@
     import org.apache.log4j.Logger;
 	import org.openmarkov.core.model.network.NodeType;
 	import org.openmarkov.core.model.network.ProbNet;
-	import org.openmarkov.core.model.network.ProbNode;
+	import org.openmarkov.core.model.network.Node;
 	import org.openmarkov.core.model.network.State;
 	import org.openmarkov.core.model.network.Variable;
 	import org.openmarkov.core.model.network.type.BayesianNetworkType;
@@ -73,7 +73,7 @@ public class ArffParser extends antlr.LLkParser       implements ArffLexerTokenT
 	private NodeType kindRelation = NodeType.CHANCE;  
 	
     /** Adds a <code>ProbNode</code> to the <code>ProbNet</code>. */
-	public ProbNode addProbNode(HashMap<String, String> infoNode, State[] states,
+	public Node addProbNode(HashMap<String, String> infoNode, State[] states,
 			NodeType nodeType, String nodeName) {
 
 		Variable fsVariable = null;
@@ -83,9 +83,9 @@ public class ArffParser extends antlr.LLkParser       implements ArffLexerTokenT
 		if (states.length != 0) {
 			fsVariable = new Variable(nodeName, states);
 		}
-		ProbNode probNode = null;
+		Node probNode = null;
 		try {
-			probNode = probNet.addProbNode(fsVariable, nodeType);
+			probNode = probNet.addNode(fsVariable, nodeType);
 			probNode.additionalProperties = infoNode;
 		} catch (Exception e) {
 			System.err.println(e.getMessage());
@@ -356,7 +356,7 @@ public ArffParser(ParserSharedInputState state) {
 			
 				NodeType typeOfNode=NodeType.CHANCE;
 				infoNode = new HashMap<String, String>();
-				ProbNode probNode;
+				Node probNode;
 				State[] states = new State[statesVar.size()];
 				int i=0;
 				for(String state : statesVar){
