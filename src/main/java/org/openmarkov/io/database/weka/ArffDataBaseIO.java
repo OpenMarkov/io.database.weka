@@ -98,8 +98,7 @@ public class ArffDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter {
     
     /** This method writes an Arff database file
      * @param filename <code>String</code> path to the resulting .arff file
-     * @param probNet <code>ProbNet</code> contains the list of variables
-     * @param cases <code>int[][]</code> examples to save in the database
+     * @param database <code>int[][]</code> examples to save in the database
      * @throws java.lang.Exception
      */
     public void save (String filename, CaseDatabase database)
