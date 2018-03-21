@@ -7,15 +7,7 @@
 
 // $ANTLR : "arff.g" -> "ArffLexer.java"$
 
-    package org.openmarkov.io.database.weka;
-    import org.apache.log4j.Logger;
-	import org.openmarkov.core.model.network.NodeType;
-	import org.openmarkov.core.model.network.ProbNet;
-	import org.openmarkov.core.model.network.Node;
-	import org.openmarkov.core.model.network.State;
-	import org.openmarkov.core.model.network.Variable;
-	import org.openmarkov.core.model.network.type.BayesianNetworkType;
-    import java.util.*;
+package org.openmarkov.io.database.weka;
 
 public interface ArffLexerTokenTypes {
 	int EOF = 1;
