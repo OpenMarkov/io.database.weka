@@ -112,7 +112,7 @@ options {
 		ProbNode probNode = null;
 		try {
 			probNode = probNet.addVariable(fsVariable, nodeType);
-			probNode.additionalProperties = infoNode;
+			probNode.properties = infoNode;
 		} catch (Exception e) {
 			System.err.println(e.getMessage());
 			e.printStackTrace();
@@ -227,7 +227,7 @@ attribute { HashMap<String, String> infoNode = null;
 	    logFile.debug(". Num states: "+defaultStates.length);
     } 
 //    fsVariables.add(fsVariable);
-	probNode.additionalProperties = infoNode;
+	probNode.properties = infoNode;
 };
 
 states : lb:LEFTB! state! (c:COMMA! state!)* rb:RIGHTB! {};
