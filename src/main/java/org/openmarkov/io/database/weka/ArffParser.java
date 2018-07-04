@@ -20,7 +20,8 @@ import antlr.TokenStream;
 import antlr.TokenStreamException;
 import antlr.collections.AST;
 import antlr.collections.impl.BitSet;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
@@ -77,7 +78,7 @@ public class ArffParser extends antlr.LLkParser implements ArffLexerTokenTypes {
 	/**
 	 * Messages file
 	 */
-	private Logger logFile = Logger.getLogger(ArffParser.class);
+	private Logger logFile = LogManager.getLogger(ArffParser.class);
 	// Chance = Potential; Utility = utility
 	private NodeType kindRelation = NodeType.CHANCE;
 
