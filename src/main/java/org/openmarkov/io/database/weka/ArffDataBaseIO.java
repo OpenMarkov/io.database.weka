@@ -49,9 +49,7 @@ import java.util.Map.Entry;
 	 * @param filename <code>String</code> with the name of the
 	 *                 file where the network is saved.
 	 * @return <code>int[][]</code> matrix with the cases in the database.
-	 * @throws IOException
-	 * @throws InvalidStateException
-	 * @throws Exception             if the file does not exist or the file format is not
+	 * @throws IOException			 if the file does not exist or the file format is not
 	 *                               correct.
 	 */
 	public CaseDatabase load(String filename) throws IOException {
@@ -90,7 +88,7 @@ import java.util.Map.Entry;
 	 *
 	 * @param filename <code>String</code> path to the resulting .arff file
 	 * @param database <code>int[][]</code> examples to save in the database
-	 * @throws java.lang.Exception
+	 * @throws IOException IOException
 	 */
 	public void save(String filename, CaseDatabase database) throws IOException {
 		FileOutputStream stream = new FileOutputStream(filename);
