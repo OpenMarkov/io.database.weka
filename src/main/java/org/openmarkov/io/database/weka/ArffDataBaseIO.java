@@ -23,6 +23,7 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
+import java.util.LinkedHashMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map.Entry;
@@ -56,7 +57,7 @@ import java.util.Map.Entry;
 
 		ArffParser parser;
 		FileInputStream fileStream = null;
-		HashMap<String, String> properties = new HashMap<String, String>();
+		LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
 		try {
 			fileStream = new FileInputStream(filename);
 			parser = new ArffParser(new ArffLexer(fileStream));

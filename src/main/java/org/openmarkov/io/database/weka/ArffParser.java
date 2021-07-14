@@ -30,6 +30,7 @@ import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.HashMap;
 
 public class ArffParser extends antlr.LLkParser implements ArffLexerTokenTypes {
@@ -144,7 +145,7 @@ public class ArffParser extends antlr.LLkParser implements ArffLexerTokenTypes {
 	/**
 	 * Adds a <code>Node</code> to the <code>ProbNet</code>.
 	 */
-	public Node addNode(HashMap<String, String> infoNode, State[] states, NodeType nodeType, String nodeName) {
+	public Node addNode(LinkedHashMap<String, String> infoNode, State[] states, NodeType nodeType, String nodeName) {
 
 		Variable fsVariable = null;
 		String statesSource;
@@ -358,7 +359,7 @@ public class ArffParser extends antlr.LLkParser implements ArffLexerTokenTypes {
 		AST id1_AST = null;
 		Token id2 = null;
 		AST id2_AST = null;
-		HashMap<String, String> infoNode = null;
+		LinkedHashMap<String, String> infoNode = null;
 		statesVar = new ArrayList<String>();
 
 		try {      // for error handling
@@ -389,7 +390,7 @@ public class ArffParser extends antlr.LLkParser implements ArffLexerTokenTypes {
 			astFactory.addASTChild(currentAST, returnAST);
 
 			NodeType typeOfNode = NodeType.CHANCE;
-			infoNode = new HashMap<String, String>();
+			infoNode = new LinkedHashMap<String, String>();
 			Node node;
 			State[] states = new State[statesVar.size()];
 			int i = 0;
