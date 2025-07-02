@@ -1,4 +1,4 @@
-module org.openmarkov.io.database.weka {
+open module org.openmarkov.io.database.weka {
 	requires antlr;
 	requires org.openmarkov.core;
 	requires org.apache.logging.log4j;
