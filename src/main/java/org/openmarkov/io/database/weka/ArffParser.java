@@ -34,7 +34,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.HashMap;
 
-public class ArffParser extends antlr.LLkParser implements ArffLexerTokenTypes {
+@SuppressWarnings("ALL") public class ArffParser extends antlr.LLkParser implements ArffLexerTokenTypes {
     
     public static final String[] _tokenNames = {"<0>", "EOF", "<2>", "NULL_TREE_LOOKAHEAD", "QUOTATION", "COMMA",
             "LEFTB", "RIGHTB", "WHITE", "REMARK", "SEPARATOR", "IDENT", "STRING", "RELATION", "ATTRIBUTE", "DATA"};

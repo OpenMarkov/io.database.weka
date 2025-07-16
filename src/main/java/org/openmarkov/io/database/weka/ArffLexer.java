@@ -28,7 +28,7 @@ import java.io.InputStream;
 import java.io.Reader;
 import java.util.Hashtable;
 
-public class ArffLexer extends antlr.CharScanner implements ArffLexerTokenTypes, TokenStream {
+@SuppressWarnings("ALL") public class ArffLexer extends antlr.CharScanner implements ArffLexerTokenTypes, TokenStream {
 	public static final BitSet _tokenSet_0 = new BitSet(mk_tokenSet_0());
 	public static final BitSet _tokenSet_1 = new BitSet(mk_tokenSet_1());
 
