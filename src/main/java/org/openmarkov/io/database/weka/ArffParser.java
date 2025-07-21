@@ -22,7 +22,6 @@ import antlr.collections.AST;
 import antlr.collections.impl.BitSet;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.openmarkov.core.exception.InvalidStateException;
 import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
@@ -593,12 +592,13 @@ import java.util.HashMap;
             }
             
             try {
-                if (l1 != null)
-                    example[index] = fsVariables.get(index).getStateIndex(l1.getText());
-                else
-                    example[index] = fsVariables.get(index).getStateIndex(l2.getText());
+                Token lcommon = l1 != null ? l1 : l2;
+                int stateIndex = fsVariables.get(index).getStateIndex(lcommon.getText());
+                if(stateIndex!=-1){
+                    example[index] = stateIndex;
+                }
                 index++;
-            } catch (InvalidStateException | IndexOutOfBoundsException ignored) {
+            } catch (IndexOutOfBoundsException ignored) {
             }
             
             caseData_AST = (AST) currentAST.root;

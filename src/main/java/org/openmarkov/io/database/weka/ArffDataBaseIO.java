@@ -9,7 +9,6 @@ package org.openmarkov.io.database.weka;
 
 import antlr.RecognitionException;
 import antlr.TokenStreamException;
-import org.openmarkov.core.exception.InvalidStateException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.io.database.CaseDatabaseReader;
 import org.openmarkov.core.io.database.CaseDatabaseWriter;
