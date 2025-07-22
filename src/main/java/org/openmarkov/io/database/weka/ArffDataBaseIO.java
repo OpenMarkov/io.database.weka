@@ -52,7 +52,7 @@ import java.util.Map.Entry;
 	 * @throws IOException			 if the file does not exist or the file format is not
 	 *                               correct.
 	 */
-	public CaseDatabase load(String filename) throws IOException {
+	@Override public CaseDatabase load(String filename) throws IOException {
 
 		ArffParser parser;
 		FileInputStream fileStream = null;
@@ -90,7 +90,7 @@ import java.util.Map.Entry;
 	 * @param database <code>int[][]</code> examples to save in the database
 	 * @throws IOException IOException
 	 */
-	public void save(String filename, CaseDatabase database) throws IOException {
+	@Override public void save(String filename, CaseDatabase database) throws IOException {
 		FileOutputStream stream = new FileOutputStream(filename);
 		OutputStreamWriter output = new OutputStreamWriter(stream);
 		State[] states;
