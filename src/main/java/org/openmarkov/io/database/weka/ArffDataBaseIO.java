@@ -120,9 +120,7 @@ import java.util.Map.Entry;
             }
             for (int i = 0; i < states.length; i++) {
                 if (states[i].getName().equals("?")) {
-                    if (i == 0) {
-                        continue;
-                    } else if (i != states.length - 1) {
+                    if (i != 0 && i != states.length - 1) {
                         output.write(",");
                     }
                 } else {
