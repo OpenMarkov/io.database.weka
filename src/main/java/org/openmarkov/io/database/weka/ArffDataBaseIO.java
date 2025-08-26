@@ -46,19 +46,17 @@ import java.util.Map.Entry;
      * Opens a database file (in '.arff' format) and creates the associated
      * network
      *
-     * @param filename <code>String</code> with the name of the
+     * @param filename {@code String} with the name of the
      *                 file where the network is saved.
-     * @return <code>int[][]</code> matrix with the cases in the database.
+     * @return {@code int[][]} matrix with the cases in the database.
      * @throws IOException if the file does not exist or the file format is not
      *                     correct.
      */
     @Override public CaseDatabase load(String filename) throws IOException, ParsingSourceException.CouldNotParseSourceException {
         
         ArffParser parser;
-        FileInputStream fileStream = null;
         LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
-        try {
-            fileStream = new FileInputStream(filename);
+        try (FileInputStream fileStream = new FileInputStream(filename)) {
             parser = new ArffParser(new ArffLexer(fileStream));
             ioNet = parser.relation();
             ProbNet probNet = (ProbNet) ioNet.get("ProbNet");
@@ -69,18 +67,14 @@ import java.util.Map.Entry;
             return new CaseDatabase(probNet.getVariables(), parser.getCases());
         } catch (TokenStreamException | RecognitionException e) {
             throw new ParsingSourceException.CouldNotParseSourceException(e);
-        } finally {
-            if (fileStream != null) {
-                fileStream.close();
-            }
         }
     }
     
     /**
      * This method writes an Arff database file
      *
-     * @param filename <code>String</code> path to the resulting .arff file
-     * @param database <code>int[][]</code> examples to save in the database
+     * @param filename {@code String} path to the resulting .arff file
+     * @param database {@code int[][]} examples to save in the database
      * @throws IOException IOException
      */
     @Override public void save(String filename, CaseDatabase database) throws IOException {
