@@ -146,7 +146,6 @@ import java.util.HashMap;
      * Adds a <code>Node</code> to the <code>ProbNet</code>.
      */
     public Node addNode(LinkedHashMap<String, String> infoNode, State[] states, NodeType nodeType, String nodeName) {
-        
         Variable fsVariable = null;
         String statesSource;
         int numStates;
@@ -154,14 +153,8 @@ import java.util.HashMap;
         if (states.length != 0) {
             fsVariable = new Variable(nodeName, states);
         }
-        Node node = null;
-        try {
-            node = probNet.addNode(fsVariable, nodeType);
-            node.additionalProperties = infoNode;
-        } catch (Exception e) {
-            System.err.println(e.getMessage());
-            e.printStackTrace();
-        }
+        Node node = probNet.addNode(fsVariable, nodeType);
+        node.additionalProperties = infoNode;
         return node;
     }
     
@@ -594,7 +587,7 @@ import java.util.HashMap;
             try {
                 Token lcommon = l1 != null ? l1 : l2;
                 int stateIndex = fsVariables.get(index).getStateIndex(lcommon.getText());
-                if(stateIndex!=-1){
+                if (stateIndex != -1) {
                     example[index] = stateIndex;
                 }
                 index++;
