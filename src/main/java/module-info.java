@@ -2,9 +2,10 @@ open module org.openmarkov.io.database.weka {
 	requires antlr;
 	requires org.openmarkov.core;
 	requires org.apache.logging.log4j;
-	
-	
-	/*
+    requires org.jetbrains.annotations;
+    
+    
+    /*
 	 * requires java.prefs; requires org.apache.commons.io; requires org.jdom2;
 	 * requires org.openmarkov.core; requires org.openmarkov.plugin; requires
 	 * org.openmarkov.io; requires

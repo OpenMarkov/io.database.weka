@@ -9,6 +9,7 @@ package org.openmarkov.io.database.weka;
 
 import antlr.RecognitionException;
 import antlr.TokenStreamException;
+import org.jetbrains.annotations.NotNull;
 import org.openmarkov.core.exception.ParsingSourceException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.io.database.CaseDatabaseReader;
@@ -18,10 +19,7 @@ import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.State;
 import org.openmarkov.core.model.network.Variable;
 
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.OutputStreamWriter;
+import java.io.*;
 import java.util.LinkedHashMap;
 import java.util.HashMap;
 import java.util.List;
@@ -46,20 +44,16 @@ import java.util.Map.Entry;
      * Opens a database file (in '.arff' format) and creates the associated
      * network
      *
-     * @param filename {@code String} with the name of the
-     *                 file where the network is saved.
      * @return {@code int[][]} matrix with the cases in the database.
      * @throws IOException if the file does not exist or the file format is not
      *                     correct.
      */
-    @Override public CaseDatabase load(String filename) throws IOException, ParsingSourceException.CouldNotParseSourceException {
-        
-        ArffParser parser;
-        LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
-        try (FileInputStream fileStream = new FileInputStream(filename)) {
-            parser = new ArffParser(new ArffLexer(fileStream));
+    @Override public @NotNull CaseDatabase load(File file) throws IOException, ParsingSourceException.CouldNotParseSourceException {
+        try (FileInputStream fileStream = new FileInputStream(file)) {
+            ArffParser parser = new ArffParser(new ArffLexer(fileStream));
             ioNet = parser.relation();
             ProbNet probNet = (ProbNet) ioNet.get("ProbNet");
+            LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
             for (Entry<String, Object> property : ioNet.entrySet()) {
                 properties.put(property.getKey(), property.getValue().toString());
             }
@@ -70,22 +64,14 @@ import java.util.Map.Entry;
         }
     }
     
-    /**
-     * This method writes an Arff database file
-     *
-     * @param filename {@code String} path to the resulting .arff file
-     * @param database {@code int[][]} examples to save in the database
-     * @throws IOException IOException
-     */
-    @Override public void save(String filename, CaseDatabase database) throws IOException {
-        FileOutputStream stream = new FileOutputStream(filename);
+    @Override public void save(File file, CaseDatabase database) throws IOException {
+        FileOutputStream stream = new FileOutputStream(file);
         OutputStreamWriter output = new OutputStreamWriter(stream);
-        State[] states;
-        boolean numeric;
         /* Relation name */
-        String relationName = filename;
+        String relationName = file.getAbsolutePath();
         output.write("\n@RELATION \"" + relationName + "\"\n");
         /* Attributes and values */
+        State[] states;
         for (Variable variable : database.getVariables()) {
             String nodeName = variable.getName();
             if (nodeName.contains(" "))
@@ -97,7 +83,7 @@ import java.util.Map.Entry;
              * Before printing the states of the node, we have to know if the
              * node is numeric or not.
              */
-            numeric = true;
+            boolean numeric = true;
             for (int i = 0; i < states.length; i++) {
                 try {
                     if (!states[i].getName().equals("?")) {
