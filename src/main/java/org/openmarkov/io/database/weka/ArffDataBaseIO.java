@@ -35,8 +35,8 @@ import java.util.Map.Entry;
  * @version 1.0
  * @since OpenMarkov 1.0
  */
-@CaseDatabaseFormat(extension = "arff", name = "WekaDB") public class ArffDataBaseIO
-        implements CaseDatabaseReader, CaseDatabaseWriter {
+@CaseDatabaseFormat(extension = "arff", name = "WekaDB")
+public class ArffDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter {
     
     private HashMap<String, Object> ioNet;
     
@@ -45,10 +45,12 @@ import java.util.Map.Entry;
      * network
      *
      * @return {@code int[][]} matrix with the cases in the database.
+     *
      * @throws IOException if the file does not exist or the file format is not
      *                     correct.
      */
-    @Override public @NotNull CaseDatabase load(File file) throws IOException, ParsingSourceException.CouldNotParseSourceException {
+    @Override
+    public @NotNull CaseDatabase load(File file) throws IOException, ParsingSourceException.CouldNotParseSourceException {
         try (FileInputStream fileStream = new FileInputStream(file)) {
             ArffParser parser = new ArffParser(new ArffLexer(fileStream));
             ioNet = parser.relation();
