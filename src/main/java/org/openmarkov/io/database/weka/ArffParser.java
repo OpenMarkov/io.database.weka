@@ -154,7 +154,7 @@ import java.util.HashMap;
             fsVariable = new Variable(nodeName, states);
         }
         Node node = probNet.addNode(fsVariable, nodeType);
-        node.additionalProperties = infoNode;
+        node.setAdditionalProperties(infoNode);
         return node;
     }
     
@@ -416,7 +416,7 @@ import java.util.HashMap;
                 logFile.debug(". Num states: " + defaultStates.length);
             }
             //    fsVariables.add(fsVariable);
-            node.additionalProperties = infoNode;
+            node.setAdditionalProperties(infoNode);
             
             attribute_AST = (AST) currentAST.root;
         } catch (RecognitionException ex) {
