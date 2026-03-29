@@ -66,6 +66,13 @@ public class ArffDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter {
         }
     }
     
+    /**
+     * Saves a case database to a file in ARFF format.
+     *
+     * @param file     the output file
+     * @param database the case database to save
+     * @throws IOException if writing to the file fails
+     */
     @Override public void save(File file, CaseDatabase database) throws IOException {
         FileOutputStream stream = new FileOutputStream(file);
         OutputStreamWriter output = new OutputStreamWriter(stream);
